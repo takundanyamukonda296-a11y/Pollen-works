@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Bespoke woodworking, custom kitchens, built-in wardrobes, closets, TV stands, shelving, and repairs in Harare, Zimbabwe." />
+  <title>Pollen Works | Kitchens • Wardrobes • Repairs</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1621;
+      --muted:#9fb0c3;
+      --text:#e9f0f7;
+      --line:rgba(255,255,255,.08);
+      --accent:#57d0ff;
+      --accent2:#7cffc2;
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(87,208,255,.16), transparent 55%),
+        radial-gradient(1000px 650px at 80% 20%, rgba(124,255,194,.12), transparent 55%),
+        linear-gradient(180deg, #070a0f 0%, #0b0f14 55%, #070a0f 100%);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+
+    /* Top bar */
+    .top{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,20,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+    .mark{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        linear-gradient(135deg, rgba(87,208,255,.95), rgba(124,255,194,.85));
+      box-shadow: 0 10px 30px rgba(87,208,255,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:before{
+      content:"";
+      position:absolute; inset:-20px;
+      background: repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 10px, transparent 10px 22px);
+      transform: rotate(10deg);
+      opacity:.55;
+    }
+    .links{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+    .links a{font-size:14px; color:var(--muted)}
+    .links a:hover{color:var(--text)}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color:var(--text);
+      font-weight:600;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn:active{transform: translateY(0)}
+    .btn.primary{
+      border-color: rgba(87,208,255,.35);
+      background: linear-gradient(135deg, rgba(87,208,255,.18), rgba(124,255,194,.14));
+    }
+
+    /* Hero */
+    .hero{
+      padding: 54px 0 28px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 26px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:32px}
+    }
+    .hcard{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hcard .pad{padding:26px}
+    h1{margin:0 0 10px; font-size:44px; line-height:1.05; letter-spacing:-.6px}
+    @media (max-width: 520px){h1{font-size:36px}}
+    .sub{color:var(--muted); font-size:16px; max-width: 64ch; margin:0 0 18px}
+    .pillrow{display:flex; gap:10px; flex-wrap:wrap; margin: 16px 0 20px}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px; border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top: 10px}
+
+    .side{
+      display:grid; gap:14px;
+      grid-template-rows: auto auto 1fr;
+    }
+    .badge{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+    }
+    .badge strong{font-size:14px}
+    .badge span{color:var(--muted); font-size:13px}
+
+    .miniGrid{
+      display:grid; gap:12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 420px){.miniGrid{grid-template-columns:1fr}}
+    .mini{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.02);
+      padding:16px;
+      min-height: 96px;
+    }
+    .mini b{display:block; margin-bottom:8px}
+    .mini p{margin:0; color:var(--muted); font-size:13px}
+
+    /* Sections */
+    section{padding: 22px 0}
+    .titleRow{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:12px}
+    h2{margin:0; font-size:22px; letter-spacing:-.2px}
+    .hint{margin:0; color:var(--muted); font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 560px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.02);
+      padding:18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Portfolio */
+    .portfolio{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){.portfolio{grid-template-columns: repeat(2, 1fr)}}
+    @media (max-width: 560px){.portfolio{grid-template-columns: 1fr}}
+    .shot{
+      grid-column: span 2;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.02);
+      overflow:hidden;
+      position:relative;
+      min-height: 180px;
+    }
+    .shot.tall{grid-column: span 3; min-height: 220px}
+    .shot .ph{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(700px 300px at 30% 20%, rgba(87,208,255,.18), transparent 60%),
+        radial-gradient(600px 350px at 70% 35%, rgba(124,255,194,.14), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.01));
+    }
+    .shot .label{
+      position:absolute; left:14px; bottom:14px; right:14px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(11,15,20,.55);
+      backdrop-filter: blur(8px);
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+    }
+    .shot .label b{font-size:14px}
+    .shot .label span{color:var(--muted); font-size:12px}
+
+    /* Steps */
+    .steps{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px}
+    @media (max-width: 900px){.steps{grid-template-columns: 1fr 1fr}}
+    @media (max-width: 560px){.steps{grid-template-columns: 1fr}}
+    .step{padding:18px; border-radius: var(--radius); border:1px solid var(--line); background: rgba(255,255,255,.02)}
+    .num{width:34px; height:34px; border-radius: 12px; display:grid; place-items:center; font-weight:800;
+      background: linear-gradient(135deg, rgba(87,208,255,.18), rgba(124,255,194,.14));
+      border:1px solid rgba(255,255,255,.10);
+      margin-bottom:10px;
+    }
+    .step b{display:block; margin-bottom:6px}
+    .step p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Contact */
+    .contact{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px;
+    }
+    @media (max-width: 900px){.contact{grid-template-columns: 1fr}}
+    .list{display:grid; gap:10px}
+    .row{display:flex; justify-content:space-between; gap:10px; padding:14px; border-radius: 14px; border:1px solid var(--line); background: rgba(255,255,255,.02)}
+    .row span{color:var(--muted)}
+
+    footer{padding: 26px 0 38px; color:var(--muted); font-size:13px}
+    .tiny{opacity:.9}
+
+    /* Floating WhatsApp */
+    .float{
+      position:fixed; right:18px; bottom:18px; z-index:60;
+      display:flex; flex-direction:column; gap:10px; align-items:flex-end;
+    }
+    .fab{
+      border:1px solid rgba(124,255,194,.28);
+      background: linear-gradient(135deg, rgba(124,255,194,.20), rgba(87,208,255,.14));
+      box-shadow: 0 18px 45px rgba(0,0,0,.45);
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+    .fab small{display:block; font-weight:600; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Pollen Works</span>
+      </a>
+      <div class="links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn primary" id="quoteBtn" href="#contact">Get a Quote</a>
+    </div>
+  </div>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div class="hcard">
+        <div class="pad">
+          <h1>Bespoke kitchens, wardrobes & premium finishes — crafted in Harare.</h1>
+          <p class="sub">Pollen Works designs and builds custom kitchens, built-in wardrobes, closets, TV stands, shelving, counters, and repairs in Harare. Fast communication. Precise joinery. Professional installation.</p>
+
+          <div class="pillrow">
+            <span class="pill">✅ Built-in wardrobes & closets</span>
+            <span class="pill">✅ Kitchen installations</span>
+            <span class="pill">✅ Repairs & maintenance</span>
+            <span class="pill">✅ Melamine / MDF / Solid wood</span>
+          </div>
+
+          <div class="cta">
+            <a class="btn primary" href="#contact">Request a Quote</a>
+            <a class="btn" id="whatsBtn" href="#">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="badge">
+          <div>
+            <strong>Available for projects</strong>
+            <div><span>Harare • Chitungwiza • Surrounding areas</span></div>
+          </div>
+          </div>
+          <a class="btn" href="#portfolio">View Work</a>
+        </div>
+
+        <div class="miniGrid">
+          <div class="mini">
+            <b>Quick Turnaround</b>
+            <p>Clear timelines and updates from quote to installation.</p>
+          </div>
+          <div class="mini">
+            <b>Neat Finishes</b>
+            <p>Flush lines, durable hinges, solid edging and clean fitting.</p>
+          </div>
+        </div>
+
+        <div class="hcard" style="min-height: 180px;">
+          <div class="pad">
+            <h3 style="margin:0 0 8px">What we do</h3>
+            <p style="margin:0; color:var(--muted)">From measurements to final fitment — we help you plan, build, and install with a premium look. Send your space measurements or photos to get started.</p>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+              <span class="pill">📐 Measuring & planning</span>
+              <span class="pill">🧰 Installation</span>
+              <span class="pill">🛠️ After-service support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="titleRow">
+        <h2>Services</h2>
+        <p class="hint">Quality, precision, and practical designs.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Built-in Wardrobes & Closets</h3><p>Modern melamine wardrobes, walk-in closets, drawers, shelving and partitions — custom to your space.</p></div>
+        <div class="card"><h3>Kitchen Installations</h3><p>Base units, wall units, pantry cupboards, countertops and neat fitting with durable hardware.</p></div>
+        <div class="card"><h3>TV Stands & Counters</h3><p>Floating or floor-standing units, cable management, storage, and premium edge finishing.</p></div>
+        <div class="card"><h3>Shelving & Storage</h3><p>Shop fittings, office storage, display shelves, shoe racks and space-saving solutions.</p></div>
+        <div class="card"><h3>Custom Desks & Tables</h3><p>Workstations, reception desks, study tables and strong frames — clean lines, solid build.</p></div>
+        <div class="card"><h3>Repairs & Maintenance</h3><p>Hinges, runners, doors, handles, sagging cabinets, minor repairs and upgrades.</p></div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="titleRow">
+        <h2>Portfolio</h2>
+        <p class="hint">Ultra‑HD wardrobes in white, brown and blue.</p>
+      </div>
+      <div class="portfolio">
+        <!-- WHITE WARDROBE -->
+        <div class="shot">
+          <img src="wardrobe-white.jpg" alt="White built-in wardrobe by Pollen Works" style="width:100%; height:100%; object-fit:cover;" />
+          <div class="label"><b>White Wardrobe</b><span>Minimal • Melamine</span></div>
+        </div>
+        <!-- BROWN WARDROBE -->
+        <div class="shot">
+          <img src="wardrobe-brown.jpg" alt="Brown built-in wardrobe by Pollen Works" style="width:100%; height:100%; object-fit:cover;" />
+          <div class="label"><b>Brown Wardrobe</b><span>Warm wood tones</span></div>
+        </div>
+        <!-- BLUE WARDROBE -->
+        <div class="shot">
+          <img src="wardrobe-blue.jpg" alt="Blue built-in wardrobe by Pollen Works" style="width:100%; height:100%; object-fit:cover;" />
+          <div class="label"><b>Blue Wardrobe</b><span>Modern • Matte finish</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="titleRow">
+        <h2>How it works</h2>
+        <p class="hint">Simple steps from idea to installation.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><b>Send measurements</b><p>Share sizes, photos, and what you want to store. WhatsApp is fine.</p></div>
+        <div class="step"><div class="num">2</div><b>Design & quote</b><p>We suggest the best layout, materials, and give a clear quote.</p></div>
+        <div class="step"><div class="num">3</div><b>Build</b><p>Cut, edge, assemble and prepare for a clean installation.</p></div>
+        <div class="step"><div class="num">4</div><b>Install & finish</b><p>Professional fitment, alignment, and final check before handover.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="titleRow">
+        <h2>Contact</h2>
+        <p class="hint">Message for a quote, consultation, or quick repairs.</p>
+      </div>
+      <div class="contact">
+        <div class="card">
+          <h3 style="margin-top:0">Request a quote</h3>
+          <p style="color:var(--muted); margin-top:0">Send measurements, photos, and your location. We’ll respond with next steps and a quote timeline.</p>
+          <div class="list" style="margin-top:14px">
+            <div class="row"><b>WhatsApp / Call</b><span><a href="tel:+263776825375">0776 825 375</a> / <a href="tel:+263718791884">0718 791 884</a></span></div>
+            <div class="row"><b>Service area</b><span>Harare & surrounding areas</span></div>
+            <div class="row"><b>Hours</b><span>Mon–Sat • 08:00–17:00</span></div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap">
+            <a class="btn primary" id="whatsBtn2" href="#">WhatsApp now</a>
+            <a class="btn" href="mailto:yourname@email.com">Email (optional)</a>
+          </div>
+          <p class="tiny" style="margin-top:12px">Tip: Replace the email address and add your exact location pin if you want.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Quick enquiry form</h3>
+          <p style="color:var(--muted); margin-top:0">This form opens your email app. You can also just WhatsApp.</p>
+          <form id="enquiry" style="margin-top:14px; display:grid; gap:10px">
+            <input required name="name" placeholder="Your name" style="padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text)" />
+            <input required name="phone" placeholder="Phone / WhatsApp number" style="padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text)" />
+            <select required name="service" style="padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text)">
+              <option value="" selected disabled>Service needed</option>
+              <option>Wardrobe / Closet</option>
+              <option>Kitchen installation</option>
+              <option>TV stand / Counter</option>
+              <option>Shelving / Storage</option>
+              <option>Desk / Table</option>
+              <option>Repairs / Maintenance</option>
+            </select>
+            <textarea required name="details" rows="5" placeholder="Brief details (sizes, location, timeline)." style="padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text)"></textarea>
+            <button class="btn primary" type="submit">Send enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="tiny">© <span id="year"></span> Pollen Works</div>
+    </footer>
+  </main>
+
+  <div class="float">
+    <a class="fab" id="fab" href="#">
+      WhatsApp
+      <small>Get a quick quote</small>
+    </a>
+  </div>
+
+  <script>
+    // --- Customize these ---
+    const WHATSAPP_NUMBER_INTL = "263776825375"; // change if needed (no +)
+    const WHATSAPP_MESSAGE = encodeURIComponent("Hi Takunda, I’d like a quote. Here are my details: (1) Service: (2) Location: (3) Measurements: (4) Budget: (5) Timeline:");
+
+    // --- Helpers ---
+    const waLink = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${WHATSAPP_MESSAGE}`;
+    const setWA = (id) => {
+      const el = document.getElementById(id);
+      if(el){ el.href = waLink; el.target = "_blank"; el.rel = "noopener"; }
+    };
+    setWA("whatsBtn");
+    setWA("whatsBtn2");
+    setWA("fab");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Enquiry form -> mailto
+    const form = document.getElementById('enquiry');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      const phone = data.get('phone');
+      const service = data.get('service');
+      const details = data.get('details');
+
+      const subject = encodeURIComponent(`Quote request: ${service} (${name})`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nPhone: ${phone}\nService: ${service}\n\nDetails:\n${details}\n\nSent from website.`
+      );
+      // Replace email below
+      window.location.href = `mailto:yourname@email.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
